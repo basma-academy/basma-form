@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="form.css?v=1">
+<link rel="stylesheet" href="form.css?v=2">
 </head>
 <body>
 
@@ -94,6 +94,12 @@
               <input id="whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="05xxxxxxxx" dir="ltr" required>
               <small class="hint">اكتبه بصيغة 05xxxxxxxx أو +9665xxxxxxxx</small>
               <small class="err" data-for="whatsapp"></small>
+            </div>
+            <div class="field">
+              <label for="password">باسورد الحساب <span class="req">*</span></label>
+              <input id="password" name="password" type="password" autocomplete="new-password" placeholder="٦ أحرف على الأقل" required>
+              <small class="hint">بتحتاجه للدخول بعد ما نفعّل حسابك. ما ينحفظ عندنا كنص، بيتحفظ مشفّر في نظام الحسابات.</small>
+              <small class="err" data-for="password"></small>
             </div>
             <div class="field">
               <label for="year">سنة كام؟ <span class="req">*</span></label>
@@ -215,8 +221,9 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="firebase-config.js?v=1"></script>
-<script src="form.js?v=1"></script>
+<script src="form.js?v=2"></script>
 </body>
 </html>
