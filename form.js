@@ -14,6 +14,28 @@
 
   document.getElementById('yr').textContent = new Date().getFullYear();
 
+  /* ---------- كود المسوّق من اللينك (?ref=xxx) ---------- */
+  var refState = { code: '', name: '' };
+  function applyRef() {
+    var code = (new URLSearchParams(location.search).get('ref') || '').trim().toLowerCase();
+    var chip = document.getElementById('refChip');
+    var wrap = document.getElementById('referredWrap');
+    if (!code || !db) { if (wrap) wrap.hidden = false; return; }
+    db.collection('marketers').doc(code).get().then(function (doc) {
+      if (doc.exists && doc.data().active !== false) {
+        refState.code = code;
+        refState.name = doc.data().name || code;
+        document.getElementById('marketerCode').value = code;
+        document.getElementById('marketerName').value = refState.name;
+        document.getElementById('refName').textContent = refState.name;
+        chip.hidden = false;
+        wrap.hidden = true;
+      } else {
+        wrap.hidden = false;
+      }
+    }).catch(function () { wrap.hidden = false; });
+  }
+
   /* تهيئة Firebase */
   try {
     firebase.initializeApp(window.BASMA_FIREBASE);
@@ -21,6 +43,8 @@
   } catch (e) {
     db = null;
   }
+
+  applyRef();
 
   function toast(text, kind) {
     toastEl.textContent = text;
@@ -94,6 +118,9 @@
       studyWhat: form.studyWhat.value.trim(),
       track: form.track.value.trim(),
       password: form.password.value,
+      marketerCode: refState.code,
+      marketerName: refState.name,
+      referredBy: (form.referredBy && form.referredBy.value || '').trim(),
       note: form.note.value.trim()
     };
 
@@ -123,6 +150,8 @@
       createdAt: firebase.firestore.FieldValue.serverTimestamp()
     };
     if (data.note) payload.note = data.note;
+    if (data.marketerCode) { payload.marketerCode = data.marketerCode; payload.marketerName = data.marketerName; }
+    if (data.referredBy) payload.referredBy = data.referredBy;
 
     /* ١) ننشئ حساب الطالب بباسوره على Firebase Auth (مش بنخزّن الباسورد في Firestore)
        ٢) الحساب يفضل من غير صلاحيات لين يوسف يوافق من اللوحة ويطلع له ملف طالب */
