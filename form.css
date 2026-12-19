@@ -214,3 +214,6 @@ ul { margin: 0; padding: 0; list-style: none; }
   font-size: 13.5px; font-weight: 600;
 }
 .ref-chip strong { font-weight: 700; }
+
+/* يخفي أي بلوك عليه hidden حتى لو الكلاس حقه display:flex */
+[hidden] { display: none !important; }
