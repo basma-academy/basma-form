@@ -15,10 +15,10 @@
   document.getElementById('yr').textContent = new Date().getFullYear();
 
   /* ---------- كود المسوّق من اللينك (?ref=xxx) ---------- */
+  /* الطالب ما يشوف اسم أي مسوّق — الكود بس ينحفظ مع الطلب ويظهر في اللوحة */
   var refState = { code: '', name: '' };
   function applyRef() {
     var code = (new URLSearchParams(location.search).get('ref') || '').trim().toLowerCase();
-    var chip = document.getElementById('refChip');
     var wrap = document.getElementById('referredWrap');
     if (!code || !db) { if (wrap) wrap.hidden = false; return; }
     db.collection('marketers').doc(code).get().then(function (doc) {
@@ -27,8 +27,6 @@
         refState.name = doc.data().name || code;
         document.getElementById('marketerCode').value = code;
         document.getElementById('marketerName').value = refState.name;
-        document.getElementById('refName').textContent = refState.name;
-        chip.hidden = false;
         wrap.hidden = true;
       } else {
         wrap.hidden = false;
