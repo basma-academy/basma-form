@@ -38,7 +38,7 @@
   }
 
   function clearErrs() {
-    ['nameAr', 'nameEn', 'email', 'whatsapp', 'year', 'studyWhat', 'track'].forEach(function (k) { setErr(k, ''); });
+    ['nameAr', 'nameEn', 'email', 'whatsapp', 'password', 'year', 'studyWhat', 'track'].forEach(function (k) { setErr(k, ''); });
   }
 
   /* 05xxxxxxxx / +9665xxxxxxxx / 9665xxxxxxxx → 9665xxxxxxxx */
@@ -53,6 +53,20 @@
     return '';
   }
 
+
+  /* ينشئ حساب Auth في تطبيق ثانوي عشان ما يخرّجش أحد من الجلسة */
+  function createAccount(email, password) {
+    return new Promise(function (resolve) {
+      var app2;
+      try { app2 = firebase.initializeApp(window.BASMA_FIREBASE, 'apply-' + Date.now()); }
+      catch (e) { resolve(''); return; }
+      app2.auth().createUserWithEmailAndPassword(email, password).then(function (cred) {
+        var uid = cred.user.uid;
+        return app2.auth().signOut().then(function () { resolve(uid); });
+      }).catch(function () { resolve(''); });
+    });
+  }
+
   function validate(data) {
     clearErrs();
     var ok = true;
@@ -63,6 +77,7 @@
     if (!data.year) { setErr('year', 'اختر السنة الدراسية'); ok = false; }
     if (!data.studyWhat) { setErr('studyWhat', 'اكتب إيش يدرس الحين'); ok = false; }
     if (!data.track) { setErr('track', 'اكتب التخصص اللي تبي تدرسه'); ok = false; }
+    if (!data.password || data.password.length < 6) { setErr('password', 'الباسورد لازم ٦ أحرف على الأقل'); ok = false; }
     return ok;
   }
 
@@ -78,6 +93,7 @@
       year: form.year.value,
       studyWhat: form.studyWhat.value.trim(),
       track: form.track.value.trim(),
+      password: form.password.value,
       note: form.note.value.trim()
     };
 
@@ -108,7 +124,12 @@
     };
     if (data.note) payload.note = data.note;
 
-    db.collection('applications').add(payload).then(function () {
+    /* ١) ننشئ حساب الطالب بباسوره على Firebase Auth (مش بنخزّن الباسورد في Firestore)
+       ٢) الحساب يفضل من غير صلاحيات لين يوسف يوافق من اللوحة ويطلع له ملف طالب */
+    createAccount(data.email.toLowerCase(), data.password).then(function (uid) {
+      if (uid) payload.applicantUid = uid;
+      return db.collection('applications').add(payload);
+    }).then(function () {
       showSuccess();
     }).catch(function (err) {
       submitBtn.disabled = false;
@@ -141,7 +162,7 @@
   });
 
   /* نشيل الخطأ أول ما يكتب المستخدم */
-  ['nameAr', 'nameEn', 'email', 'whatsapp', 'year', 'studyWhat', 'track'].forEach(function (k) {
+  ['nameAr', 'nameEn', 'email', 'whatsapp', 'password', 'year', 'studyWhat', 'track'].forEach(function (k) {
     var input = document.getElementById(k);
     if (!input) return;
     input.addEventListener('input', function () { setErr(k, ''); });
