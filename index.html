@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>استمارة التسجيل | أكاديمية بصمة للتعليم</title>
+<meta name="description" content="استمارة التسجيل في أكاديمية بصمة للتعليم — لطلاب المرحلة المتوسطة والثانوية.">
+<meta name="theme-color" content="#00014C">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="form.css?v=1">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="container topbar-inner">
+    <a class="brand" href="https://basma-academy.github.io/basma-academy/" aria-label="أكاديمية بصمة للتعليم">
+      <img src="logo.svg" alt="أكاديمية بصمة للتعليم" class="brand-logo">
+    </a>
+    <a class="topbar-link" href="https://basma-academy.github.io/basma-academy/">الموقع الرئيسي</a>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero">
+    <img src="fingerprint.svg" alt="" aria-hidden="true" class="hero-print">
+    <div class="container hero-inner">
+      <span class="eyebrow">التسجيل مفتوح</span>
+      <h1>استمارة التسجيل في أكاديمية بصمة</h1>
+      <p class="hero-lead">
+        عبّ الاستمارة تحت وخلّ معلوماتك صح، ونتواصل معك على الواتساب بأقرب وقت.
+        التسجيل لطلاب المرحلة المتوسطة والثانوية، من أول متوسط إلى ثالث ثانوي.
+      </p>
+      <ul class="hero-chips">
+        <li>شرح مبسّط</li>
+        <li>متابعة مستمرة</li>
+        <li>أونلاين وحضوري</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="banner-strip" aria-label="بانر أكاديمية بصمة">
+    <img src="banner-main.jpg" alt="أكاديمية بصمة للتعليم — تعليم يصنع الفرق">
+  </section>
+
+  <section class="section why">
+    <div class="container why-grid">
+      <div class="why-copy">
+        <h2>ليش بصمة؟</h2>
+        <p class="sub">لأن الطالب ما يحتاج دروس أكثر، يحتاج أحد يوقف معه لين يفهم.</p>
+        <ul class="why-list">
+          <li><strong>مدرسين متخصصين</strong> يشرحون على مهلكم ويرجعون لأي نقطة ما وصل لها الطالب.</li>
+          <li><strong>مجموعات صغيرة</strong> عشان كل طالب ياخذ حقه في الشرح.</li>
+          <li><strong>متابعة مع ولي الأمر</strong> بتقارير واضحة عن المستوى والحضور.</li>
+          <li><strong>مواد المرحلة</strong> رياضيات، علوم، لغتي، إنجليزي وغيرها.</li>
+        </ul>
+      </div>
+      <figure class="why-figure">
+        <img src="flyer-motivation.jpg" alt="تحفيز طلاب أكاديمية بصمة">
+      </figure>
+    </div>
+  </section>
+
+  <section class="section form-section" id="formSection">
+    <div class="container form-wrap">
+      <div class="form-card">
+        <div class="form-head">
+          <h2>بياناتك</h2>
+          <p class="sub">الحقول اللي عليها <span class="req">*</span> مطلوبة. معلوماتك تستخدم لمراجعة طلبك والتواصل معك بس.</p>
+        </div>
+
+        <form id="applyForm" novalidate>
+          <div class="grid-2">
+            <div class="field">
+              <label for="nameAr">الاسم بالعربي <span class="req">*</span></label>
+              <input id="nameAr" name="nameAr" type="text" autocomplete="name" placeholder="مثال: عبدالله محمد العتيبي" required>
+              <small class="err" data-for="nameAr"></small>
+            </div>
+            <div class="field">
+              <label for="nameEn">الاسم بالإنجليزي <span class="req">*</span></label>
+              <input id="nameEn" name="nameEn" type="text" placeholder="Abdullah Mohammed" dir="ltr" required>
+              <small class="err" data-for="nameEn"></small>
+            </div>
+            <div class="field">
+              <label for="email">الإيميل <span class="req">*</span></label>
+              <input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="name@example.com" dir="ltr" required>
+              <small class="err" data-for="email"></small>
+            </div>
+            <div class="field">
+              <label for="whatsapp">رقم الواتساب <span class="req">*</span></label>
+              <input id="whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="05xxxxxxxx" dir="ltr" required>
+              <small class="hint">اكتبه بصيغة 05xxxxxxxx أو +9665xxxxxxxx</small>
+              <small class="err" data-for="whatsapp"></small>
+            </div>
+            <div class="field">
+              <label for="year">سنة كام؟ <span class="req">*</span></label>
+              <select id="year" name="year" required>
+                <option value="">اختر السنة</option>
+                <option>أول متوسط</option>
+                <option>ثاني متوسط</option>
+                <option>ثالث متوسط</option>
+                <option>أول ثانوي</option>
+                <option>ثاني ثانوي</option>
+                <option>ثالث ثانوي</option>
+              </select>
+              <small class="err" data-for="year"></small>
+            </div>
+            <div class="field">
+              <label for="studyWhat">بيدرس إيه الحين؟ <span class="req">*</span></label>
+              <input id="studyWhat" name="studyWhat" type="text" list="studyList" placeholder="مثال: مسار عام، تحفيظ، منهج دولي" required>
+              <datalist id="studyList">
+                <option value="مسار عام"></option>
+                <option value="تحفيظ"></option>
+                <option value="منهج دولي"></option>
+                <option value="مسار صحي"></option>
+                <option value="مسار هندسي"></option>
+                <option value="مسار حاسب"></option>
+              </datalist>
+              <small class="err" data-for="studyWhat"></small>
+            </div>
+            <div class="field field-full">
+              <label for="track">التخصص اللي تبي تدرسه معنا <span class="req">*</span></label>
+              <input id="track" name="track" type="text" list="trackList" placeholder="مثال: رياضيات، فيزياء، إنجليزي…" required>
+              <datalist id="trackList">
+                <option value="رياضيات"></option>
+                <option value="فيزياء"></option>
+                <option value="كيمياء"></option>
+                <option value="أحياء"></option>
+                <option value="لغتي"></option>
+                <option value="إنجليزي"></option>
+                <option value="حاسب"></option>
+                <option value="دراسات إسلامية"></option>
+                <option value="قدرات وتحصيلي"></option>
+              </datalist>
+              <small class="err" data-for="track"></small>
+            </div>
+            <div class="field field-full">
+              <label for="note">ملاحظة (اختياري)</label>
+              <textarea id="note" name="note" rows="3" placeholder="أي شي تحب تقوله لنا: وقت مناسب للتواصل، ظروف خاصة…"></textarea>
+            </div>
+          </div>
+
+          <input type="text" id="hp" name="hp" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+          <div class="form-actions">
+            <button class="btn btn-primary" type="submit" id="submitBtn">أرسل الطلب</button>
+            <span class="form-note">بعد الإرسال بنراجع طلبك ونرد عليك على الواتساب.</span>
+          </div>
+          <p class="form-error" id="formError" hidden></p>
+        </form>
+
+        <div class="success" id="successBox" hidden>
+          <div class="success-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          </div>
+          <h2>وصلنا طلبك</h2>
+          <p>بنراجع الطلبات ونتواصل معك على الواتساب خلال يوم عمل. خلّ جوالك قريب.</p>
+          <div class="success-actions">
+            <a class="btn btn-primary" href="https://wa.me/966591419685" target="_blank" rel="noopener">تواصل معنا على الواتساب</a>
+            <button class="btn btn-ghost" type="button" id="againBtn">أرسل طلب ثاني</button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="form-side">
+        <figure class="side-figure">
+          <img src="flyer-books.jpg" alt="كتب ومراجع أكاديمية بصمة">
+        </figure>
+        <div class="side-card">
+          <h3>تبي تعرف أكثر؟</h3>
+          <p>كلمنا على الواتساب وأي سؤال يخص التسجيل أو المواعيد بنجاوبك عليه.</p>
+          <a class="side-link" href="https://wa.me/966591419685" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.2 1.2-1.7 1.2-.4 0-1 0-1.9-.4-2.3-1-3.8-3.3-3.9-3.5-.1-.2-.9-1.2-.9-2.3 0-1.1.6-1.6.8-1.9.2-.2.5-.3.6-.3h.5c.2 0 .4 0 .6.4l.8 1.9c.1.2.1.3 0 .5l-.4.6c-.1.2-.3.3-.1.6.2.3.7 1.2 1.6 1.9 1.1.9 1.6 1 1.9 1.1.2.1.4 0 .5-.1l.8-.9c.2-.2.3-.2.6-.1l1.8.9c.3.1.5.2.5.3.1.1.1.5-.1 1z"/></svg>
+            واتساب الأكاديمية
+          </a>
+          <a class="side-link" href="mailto:basmah.academy.ks@gmail.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            basmah.academy.ks@gmail.com
+          </a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="closing">
+    <div class="container closing-inner">
+      <h2>خطوة وحدة تفصلك عن بصمة</h2>
+      <p>عبّ الاستمارة، وإحنا نتكفل بالباقي.</p>
+      <a class="btn btn-primary" href="#formSection">ابدأ التسجيل</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <img src="logo.svg" alt="أكاديمية بصمة للتعليم" class="footer-logo">
+      <p>أكاديمية بصمة للتعليم، شرح مبسّط ومتابعة مستمرة لطلاب المتوسط والثانوي.</p>
+    </div>
+    <ul class="footer-contact">
+      <li><a href="https://wa.me/966591419685" target="_blank" rel="noopener">واتساب: ٠٥٩١٤١٩٦٨٥</a></li>
+      <li><a href="mailto:basmah.academy.ks@gmail.com">basmah.academy.ks@gmail.com</a></li>
+      <li><a href="https://basma-academy.github.io/basma-academy/">الموقع الرئيسي</a></li>
+    </ul>
+  </div>
+  <div class="container footer-bottom">
+    <span>© <span id="yr">2026</span> أكاديمية بصمة للتعليم. جميع الحقوق محفوظة.</span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js?v=1"></script>
+<script src="form.js?v=1"></script>
+</body>
+</html>
